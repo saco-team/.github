@@ -59,6 +59,31 @@ body:
     validations:
       required: true
 
+  # ── 仕様書・Figma への影響 ──
+  - type: dropdown
+    id: spec-impact
+    attributes:
+      label: "仕様書・Figma への影響"
+      description: "迷う場合は「要確認」を選んでください。トリアージで判断します"
+      options:
+        - "要確認 / May be affected"
+        - "影響なし / Not affected"
+        - "更新済み（仕様書 PR マージ済み・Figma 反映済み）/ Already updated"
+    validations:
+      required: true
+
+  - type: textarea
+    id: spec-impact-detail
+    attributes:
+      label: "仕様書・Figma への影響の詳細"
+      description: |
+        要確認: 該当する節（例: docs/specs/○○仕様書.md §5.4）と何が変わるか
+        影響なし: その根拠（例: 仕様書どおりに直すバグ修正、仕様書・Figma がない案件）
+        更新済み: 仕様書 PR の番号
+        「必要なら直す」のように、直すかどうかを開発者に委ねる書き方はしないでください。
+    validations:
+      required: false
+
   # ── ワークフローチェックリスト ──
   - type: checkboxes
     id: workflow-checklist
